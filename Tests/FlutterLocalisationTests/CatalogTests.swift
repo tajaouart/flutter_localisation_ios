@@ -58,6 +58,19 @@ final class CatalogTests: XCTestCase {
         XCTAssertEqual(watch.bundle(for: "en")!.localizedString(forKey: "tap", value: nil, table: nil), "Select")
     }
 
+    func testEveryXcodeDeviceNameGetsItsOwnText() throws {
+        let names = ["iphone", "ipad", "mac", "applewatch", "applevision", "appletv"]
+        var devices: [String: Any] = ["other": ["stringUnit": ["state": "translated", "value": "Anywhere"]]]
+        for name in names {
+            devices[name] = ["stringUnit": ["state": "translated", "value": "On \(name)"]]
+        }
+        let catalog: [String: Any] = ["sourceLanguage": "en", "strings": ["open": ["localizations": ["en": ["variations": ["device": devices]]]]]]
+        for name in names {
+            XCTAssertEqual(try Catalog.compile(catalog, device: name)["en"]?.strings["open"], "On \(name)")
+        }
+        XCTAssertEqual(try Catalog.compile(catalog, device: "ipod")["en"]?.strings["open"], "Anywhere")
+    }
+
     func testFrenchDecimalPlural() {
         XCTAssertEqual(format("distance %.1f", "fr", 1.5), "1,5 kilomètre")
         XCTAssertEqual(format("distance %.1f", "en", 1.5), "1.5 miles")

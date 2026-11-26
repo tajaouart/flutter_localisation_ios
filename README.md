@@ -18,6 +18,14 @@ arguments (`%1$@ %2$lld`), substitutions and device variations behave exactly
 like the bundled copy. The test suite checks this against `xcstringstool`, the
 compiler Xcode itself runs.
 
+One project on flutterlocalisation.com can also feed a Flutter or web app.
+The iOS update carries only the keys that ship to iOS, with their iOS text
+where a row has its own text for iOS. A row's text for one Apple device
+(iPhone, iPad, Mac, Apple Watch, Apple Vision, Apple TV) arrives as a device
+variation, and the app picks the one for the device it runs on, or the
+`other` text when its device has none. A String Catalog with device
+variations imported into the dashboard keeps them.
+
 A key the update does not carry keeps the bundled string. In an app running in
 `es-MX` the order is: live `es-MX`, bundled `es-MX`, live `es`, then the bundle
 as usual. A base language only follows a variant written in the same script,
